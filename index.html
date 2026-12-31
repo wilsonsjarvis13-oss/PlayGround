@@ -1,2 +1,33 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Shinobi Clash</title><link rel="stylesheet" href="style.css" /></head><body><canvas id="game"></canvas><div id="ui"><div class="hud"><div class="fighter-info left"><div class="portrait left-portrait">K</div><div class="bars"><div class="name">KAZE</div><div class="health"><div id="p1hp" class="fill"></div></div><div class="chakra"><div id="p1chakra" class="fill"></div></div></div></div><div class="timer" id="timer">60</div><div class="fighter-info right"><div class="bars"><div class="name">ONI</div><div class="health"><div id="p2hp" class="fill"></div></div><div class="chakra"><div id="p2chakra" class="fill"></div></div></div><div class="portrait right-portrait">O</div></div></div></div><div id="intro"><div class="title-mark"><span>SHINOBI</span><b>CLASH</b></div><button id="start">ENTER ARENA</button></div><div id="controls"><b>CONTROLS</b> &nbsp; A/D Move &nbsp; W Jump &nbsp; J Attack &nbsp; K Jutsu &nbsp; L Dash &nbsp; S Block</div><script src="game.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101521"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101521'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='42' fill='%23f3c45d'%3E%E9%A2%A8%3C/text%3E%3C/svg%3E">
+<title>Shinobi Clash — Arena Fighter</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" aria-label="Shinobi Clash arena game"></canvas>
+  <section id="hud" class="hud hidden" aria-live="polite">
+    <div class="fighter left"><div class="badge" id="pBadge">K</div><div class="meter-block"><div class="fighter-name" id="pName">KAZE</div><div class="bar hp"><i id="pHp"></i></div><div class="bar chakra"><i id="pChakra"></i></div></div></div>
+    <div class="clock-wrap"><div id="roundLabel">ROUND 1</div><div id="clock">60</div></div>
+    <div class="fighter right"><div class="meter-block"><div class="fighter-name" id="eName">ONI</div><div class="bar hp"><i id="eHp"></i></div><div class="bar chakra"><i id="eChakra"></i></div></div><div class="badge enemy-badge" id="eBadge">O</div></div>
+  </section>
+  <section id="menu" class="menu">
+    <div class="eyebrow">A ORIGINAL SHINOBI ARENA FIGHTER</div><h1>SHINOBI <em>CLASH</em></h1>
+    <p class="tagline">Choose your fighter. Read the rival. Strike first.</p>
+    <div class="pick-row">
+      <button class="pick-arrow" id="prev" aria-label="Previous fighter">‹</button>
+      <div class="fighter-card"><div id="pickIcon" class="pick-icon">風</div><div id="pickName" class="pick-name">KAZE</div><div id="pickDesc" class="pick-desc">A quick-moving wind adept.</div><div class="statline">SPEED <b id="pickSpeed">★★★★★</b></div><div class="statline">POWER <b id="pickPower">★★★☆☆</b></div></div>
+      <button class="pick-arrow" id="next" aria-label="Next fighter">›</button>
+    </div>
+    <button id="start" class="start-button">ENTER THE ARENA <span>↗</span></button>
+    <p class="menu-controls"><b>KEYBOARD</b> A / D move · W jump · J strike · K special · L dash · S guard · I support</p>
+  </section>
+  <section class="touch-controls" id="touchControls" aria-label="Touch controls">
+    <div class="touch-move"><button data-key="a">◀</button><button data-key="w">▲</button><button data-key="d">▶</button></div>
+    <div class="touch-actions"><button data-key="s">GUARD</button><button data-key="l">DASH</button><button data-key="i">ALLY</button><button data-key="k" class="special">JUTSU</button><button data-key="j" class="attack">STRIKE</button></div>
+  </section>
+  <div id="toast" class="toast"></div>
+</main>
+<script src="game.js"></script>
+</body></html>
